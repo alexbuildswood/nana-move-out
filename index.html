@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nana's Move Plan</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNiNDcwM2MiLz4KICA8cGF0aCBkPSJNMzIgMTMgTDUxIDMwIEg0NSBWNDkgSDE5IFYzMCBIMTMgWiIgZmlsbD0iI2ZmZmRmOCIvPgogIDxwYXRoIGQ9Ik0yNCAzNyBsNS41IDUuNSBMNDEgMzEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVmN2E1MiIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#f6f1e7;--card:#fffdf8;--ink:#3a3226;--muted:#8a7d68;--line:#e6dcc8;
+    --accent:#b4703c;--accent-soft:#f2e3d3;--green:#5f7a52;--track:#e9e0cf;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+  header.top{text-align:center;margin-bottom:20px}
+  .app-icon{display:block;margin:0 auto 8px;filter:drop-shadow(0 2px 4px rgba(120,80,40,.18))}
+  header.top h1{font-size:30px;margin:0 0 4px;letter-spacing:.2px}
+  header.top p{color:var(--muted);margin:0;font-size:15px}
+
+  .progress-card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(90,70,40,.06)}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .progress-top strong{font-size:17px}
+  .progress-top span{color:var(--muted);font-size:14px}
+  .bar{height:12px;background:var(--accent-soft);border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .4s ease}
+
+  .datebar{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .datebar label{font-weight:600;font-size:15px}
+  .datebar input[type=date]{font:inherit;padding:8px 12px;border:1px solid var(--line);
+    border-radius:9px;background:#fff;color:var(--ink)}
+  .datebar .msg{color:var(--muted);font-size:13.5px;flex:1;min-width:180px}
+  .datebar .clear{background:none;border:none;color:var(--accent);cursor:pointer;font-size:13px;text-decoration:underline}
+
+  .tabs{display:flex;gap:8px;margin:0 0 22px;justify-content:center}
+  .tabs button{border:1px solid var(--line);background:var(--card);color:var(--muted);
+    padding:9px 22px;border-radius:99px;font-size:15px;font-weight:600;cursor:pointer;transition:.15s}
+  .tabs button:hover{border-color:var(--accent)}
+  .tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .view{display:none}.view.active{display:block}
+
+  .group{margin-bottom:20px}
+  .group-head{display:flex;align-items:center;gap:10px;margin:0 2px 10px;flex-wrap:wrap}
+  .chip{background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12.5px;padding:4px 11px;border-radius:99px;white-space:nowrap}
+  .group-head small{color:var(--muted);font-size:13px}
+  .group-head .when{color:var(--accent);font-weight:600;font-size:13px}
+  .list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .item{display:flex;gap:13px;align-items:flex-start;padding:13px 16px;border-top:1px solid var(--line);cursor:pointer;transition:background .12s}
+  .item:first-child{border-top:none}
+  .item:hover{background:#faf5ea}
+  .item input{appearance:none;-webkit-appearance:none;min-width:22px;height:22px;margin-top:1px;
+    border:2px solid #cbbda0;border-radius:7px;cursor:pointer;position:relative;background:#fff;transition:.15s}
+  .item input:checked{background:var(--green);border-color:var(--green)}
+  .item input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+  .item .txt{flex:1}
+  .item .txt b{font-weight:600;font-size:15px;display:block}
+  .item .txt em{font-style:normal;color:var(--muted);font-size:13.5px}
+  .item.done .txt b{text-decoration:line-through;color:var(--muted)}
+  .cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:3px 8px;border-radius:6px;margin-top:2px;white-space:nowrap;align-self:flex-start}
+  .cat.sell{background:#eadfce;color:#8a5a2b}.cat.house{background:#dfe7d6;color:#4c6640}
+  .cat.admin{background:#dbe3ea;color:#3f5d73}.cat.pack{background:#eee0e6;color:#8a4f6a}
+  .cat.care{background:#f0e7cf;color:#8a7526}
+
+  .gantt-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 14px;box-shadow:0 1px 3px rgba(90,70,40,.06)}
+  .gantt-intro{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .grow{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin-bottom:14px}
+  .glabel b{display:block;font-size:14px}
+  .glabel small{color:var(--muted);font-size:12px}
+  .gband{position:relative;height:36px;background:linear-gradient(var(--track),var(--track)) no-repeat;border-radius:8px}
+  .gbar{position:absolute;top:0;height:100%;background:var(--track);border-radius:8px;overflow:hidden;border:1px solid #ddceb4}
+  .gfill{position:absolute;left:0;top:0;height:100%;background:var(--green);width:0;transition:width .5s ease}
+  .gtext{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink);z-index:2;white-space:nowrap}
+  .gbar.full .gtext{color:#fff}
+  .moveline{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent);z-index:5}
+  .moveline::after{content:"Move";position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+    font-size:10.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+  .axis{display:grid;grid-template-columns:150px 1fr;gap:14px;margin-top:4px}
+  .axis .ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;border-top:1px solid var(--line);padding-top:6px}
+
+  footer.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+  .reset{background:none;border:none;color:var(--accent);cursor:pointer;font-size:13px;text-decoration:underline}
+  @media(max-width:560px){
+    header.top h1{font-size:25px}.cat{display:none}
+    .grow,.axis{grid-template-columns:104px 1fr;gap:9px}
+    .glabel small{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg class="app-icon" viewBox="0 0 64 64" aria-hidden="true" width="58" height="58">
+      <rect width="64" height="64" rx="14" fill="#b4703c"/>
+      <path d="M32 13 L51 30 H45 V49 H19 V30 H13 Z" fill="#fffdf8"/>
+      <path d="M24 37 l5.5 5.5 L41 31" fill="none" stroke="#5f7a52" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>Nana's Move Plan</h1>
+    <p>Selling the house &amp; settling into the senior living apartment — one step at a time.</p>
+  </header>
+
+  <div class="progress-card">
+    <div class="progress-top">
+      <strong id="pct">0% done</strong>
+      <span id="count">0 of 0 tasks complete</span>
+    </div>
+    <div class="bar"><i id="fill"></i></div>
+  </div>
+
+  <div class="datebar">
+    <label for="movedate">📅 Move-in date:</label>
+    <input type="date" id="movedate">
+    <span class="msg" id="datemsg">Add the date and the timeline fills in real dates for each phase.</span>
+    <button class="clear" id="clearDate" style="display:none">Clear</button>
+  </div>
+
+  <div class="tabs">
+    <button data-v="checklist" class="active">Checklist</button>
+    <button data-v="timeline">Timeline</button>
+  </div>
+
+  <div class="view active" id="view-checklist"></div>
+
+  <div class="view" id="view-timeline">
+    <div class="gantt-card">
+      <p class="gantt-intro" id="ganttIntro">Each bar is a phase of the move, placed in time. As you check off tasks, its bar fills green — a full green bar means that phase is done.</p>
+      <div id="gantt"></div>
+      <div class="axis"><div></div><div class="ticks" id="ticks"><span>Start</span><span>Move week</span></div></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    Your check marks and date are saved on this device automatically. &nbsp;·&nbsp;
+    <button class="reset" id="reset">Reset all</button>
+  </footer>
+</div>
+
+<script>
+// sd/ed = days BEFORE move-in that the phase starts / ends (0 = move day, negative = after)
+const DATA = [
+  { key:"3mo", label:"3 Months Out", note:"Decisions & listing", sd:90, ed:60, items:[
+    {c:"admin", t:"Confirm the senior living apartment details", d:"Lock in move-in date, unit size, what furniture fits, and what they provide vs. what to bring."},
+    {c:"sell",  t:"Set the sale plan & timing with the agent", d:"Agree on list price, whether to list before or after the move, and a target closing date that lines up with move-out."},
+    {c:"admin", t:"Gather important documents", d:"Deed, mortgage payoff info, insurance, ID, medical records, and the senior living apartment contract in one folder."},
+    {c:"care",  t:"Talk through the plan together", d:"Make sure Nana feels included in the decisions and knows the rough timeline."},
+    {c:"house", t:"Book a measure of the new room", d:"Get exact dimensions so you know which furniture and pieces actually fit."},
+    {c:"sell",  t:"Start decluttering room by room", d:"Sort into keep / gift to family / sell / donate / toss. Start with storage areas."},
+  ]},
+  { key:"2mo", label:"2 Months Out", note:"Sorting & prepping the sale", sd:60, ed:30, items:[
+    {c:"sell",  t:"List the house for sale", d:"Photos, listing, and showings once the agent says it's ready."},
+    {c:"sell",  t:"Decide what to do with unsold items", d:"Plan an estate sale, consignment, Facebook Marketplace, or a donation pickup."},
+    {c:"pack",  t:"Let family choose keepsakes", d:"Invite relatives to claim sentimental pieces before anything is sold."},
+    {c:"house", t:"Handle small home repairs", d:"Fix the little things buyers notice — leaky faucet, chipped paint, sticky doors."},
+    {c:"admin", t:"Price out movers", d:"Get 2–3 quotes; ask about senior discounts and packing help."},
+    {c:"care",  t:"Review new-home logistics", d:"Meal plans, laundry, medical support, and what daily life will look like there."},
+  ]},
+  { key:"1mo", label:"1 Month Out", note:"Cancel, transfer & book", sd:30, ed:14, items:[
+    {c:"admin", t:"Book the moving company", d:"Confirm the date, deposit, and whether they pack fragile items."},
+    {c:"admin", t:"Schedule the estate/yard sale", d:"Set a date a couple weeks before the move so there's time to clear leftovers."},
+    {c:"admin", t:"File a change of address", d:"USPS mail forwarding plus banks, Social Security, Medicare, and pension."},
+    {c:"admin", t:"Line up utility cancellations", d:"Electric, gas, water, internet, cable — schedule shut-off for a day or two after moving."},
+    {c:"care",  t:"Transfer prescriptions & doctors", d:"Move pharmacy to one near the new home; share records with any new providers."},
+    {c:"pack",  t:"Start packing non-essentials", d:"Off-season clothes, books, decor — label every box by room and contents."},
+  ]},
+  { key:"2wk", label:"2 Weeks Out", note:"The final stretch", sd:14, ed:7, items:[
+    {c:"pack",  t:"Pack the essentials box", d:"Meds, chargers, glasses, toiletries, a few days of clothes, key documents — travels with Nana, not the truck."},
+    {c:"admin", t:"Confirm move day with the movers", d:"Re-confirm time, address, elevator/loading access at the senior living apartment."},
+    {c:"sell",  t:"Confirm closing & possession date", d:"Check with the agent that the buyer's possession date lines up with move-out — so there's no gap or overlap paying for two places."},
+    {c:"admin", t:"Cancel remaining subscriptions & services", d:"Newspaper, lawn care, house cleaner, home security monitoring."},
+    {c:"sell",  t:"Hold the estate/yard sale", d:"Sell what's left; arrange donation pickup for anything unsold."},
+    {c:"house", t:"Set up the new room on paper", d:"Sketch where furniture goes so movers can place it right the first time."},
+    {c:"care",  t:"Plan move-day support", d:"Decide who's with Nana, who directs movers, and where she'll rest during the move."},
+  ]},
+  { key:"move", label:"Move Week", note:"Moving day & around it", sd:7, ed:0, items:[
+    {c:"pack",  t:"Finish packing & label clearly", d:"Mark boxes 'NEW HOME' vs 'DONATE/TRASH' so nothing needed goes to the wrong place."},
+    {c:"care",  t:"Pack an overnight bag for Nana", d:"Comfortable clothes, meds, and comfort items for the first night."},
+    {c:"house", t:"Do a final walk-through of the house", d:"Check every closet, cabinet, attic, and the garage before leaving."},
+    {c:"admin", t:"Hand over / collect keys", d:"Return house keys per the sale, and pick up keys/fobs for the new home."},
+    {c:"pack",  t:"Move in & set up the room", d:"Make the bed, hang familiar photos, and set out favorite things so it feels like home."},
+  ]},
+  { key:"after", label:"After the Move", note:"Settling in & wrap-up", sd:0, ed:-14, items:[
+    {c:"care",  t:"Help Nana settle in", d:"Visit, learn the daily routine together, and meet staff and neighbors."},
+    {c:"admin", t:"Confirm mail is forwarding", d:"Check that important mail is arriving; update anyone who missed the address change."},
+    {c:"admin", t:"Close out old accounts", d:"Final utility bills paid, home insurance updated or cancelled, autopay reviewed."},
+    {c:"sell",  t:"Close the home sale", d:"With the house empty, sign closing documents and confirm proceeds, mortgage payoff, and handing over keys."},
+    {c:"care",  t:"Check in regularly", d:"Schedule visits and calls — the first few weeks matter most for adjusting."},
+  ]},
+];
+
+const CATS = {sell:"Selling",house:"House",admin:"Admin",pack:"Packing",care:"Nana's care"};
+const STORE = "nanaMovePlan", DKEY="nanaMoveDate";
+let state = JSON.parse(localStorage.getItem(STORE) || "{}");
+let moveDate = localStorage.getItem(DKEY) || "";
+
+const AXIS_START = 90, AXIS_END = -14, SPAN = AXIS_START - AXIS_END; // 104 days
+const checklistEl = document.getElementById("view-checklist");
+const ganttEl = document.getElementById("gantt");
+const id = (p,i)=>p+"-"+i;
+
+function addDays(dateStr, days){
+  const d = new Date(dateStr+"T00:00:00");
+  d.setDate(d.getDate()+days);
+  return d;
+}
+function fmt(d){return d.toLocaleDateString(undefined,{month:"short",day:"numeric"});}
+function phaseDates(p){
+  if(!moveDate) return null;
+  return {start:addDays(moveDate,-p.sd), end:addDays(moveDate,-p.ed)};
+}
+
+function buildChecklist(){
+  checklistEl.innerHTML = DATA.map(p=>{
+    const dt = phaseDates(p);
+    const when = dt ? `<span class="when">${fmt(dt.start)} – ${fmt(dt.end)}</span>` : "";
+    const items = p.items.map((it,i)=>{
+      const key=id(p.key,i), done=state[key];
+      return `<label class="item ${done?'done':''}">
+        <input type="checkbox" data-k="${key}" ${done?'checked':''}>
+        <span class="txt"><b>${it.t}</b><em>${it.d}</em></span>
+        <span class="cat ${it.c}">${CATS[it.c]}</span>
+      </label>`;
+    }).join("");
+    return `<div class="group">
+      <div class="group-head"><span class="chip">${p.label}</span>${when}<small>${p.note}</small></div>
+      <div class="list">${items}</div>
+    </div>`;
+  }).join("");
+  checklistEl.querySelectorAll("input").forEach(inp=>{
+    inp.onchange=()=>{
+      state[inp.dataset.k]=inp.checked;
+      localStorage.setItem(STORE,JSON.stringify(state));
+      inp.closest(".item").classList.toggle("done",inp.checked);
+      updateAll();
+    };
+  });
+}
+
+function buildGantt(){
+  ganttEl.innerHTML = DATA.map(p=>{
+    const leftPct = (AXIS_START - p.sd)/SPAN*100;
+    const widthPct = (p.sd - p.ed)/SPAN*100;
+    const dt = phaseDates(p);
+    const sub = dt ? `${fmt(dt.start)} – ${fmt(dt.end)}` : p.note;
+    return `<div class="grow">
+      <div class="glabel"><b>${p.label}</b><small>${sub}</small></div>
+      <div class="gband">
+        <div class="gbar" id="bar-${p.key}" style="left:${leftPct}%;width:${widthPct}%">
+          <div class="gfill" id="fill-${p.key}"></div>
+          <div class="gtext" id="txt-${p.key}"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  // moving-day marker line at move date (day 0 => AXIS_START/SPAN)
+  const movePct = (AXIS_START - 0)/SPAN*100;
+  document.querySelectorAll(".gband").forEach(b=>{
+    const line=document.createElement("div");
+    line.className="moveline";line.style.left=movePct+"%";
+    b.appendChild(line);
+  });
+  // axis ticks
+  const ticks=document.getElementById("ticks");
+  if(moveDate){
+    ticks.innerHTML = `<span>${fmt(addDays(moveDate,-90))}</span><span>${fmt(addDays(moveDate,0))} · move</span><span>${fmt(addDays(moveDate,14))}</span>`;
+    ticks.style.justifyContent="space-between";
+  } else {
+    ticks.innerHTML = `<span>3 months out</span><span>Move week</span><span>After</span>`;
+  }
+}
+
+function phaseStats(p){
+  let done=0;p.items.forEach((_,i)=>{if(state[id(p.key,i)])done++;});
+  return {done,total:p.items.length};
+}
+
+function updateAll(){
+  let total=0,done=0;
+  DATA.forEach(p=>{
+    const s=phaseStats(p);total+=s.total;done+=s.done;
+    const pct=Math.round(s.done/s.total*100);
+    const fill=document.getElementById("fill-"+p.key);
+    const txt=document.getElementById("txt-"+p.key);
+    const bar=document.getElementById("bar-"+p.key);
+    if(fill)fill.style.width=pct+"%";
+    if(txt)txt.textContent = pct===100 ? "Done ✓" : s.done+"/"+s.total;
+    if(bar)bar.classList.toggle("full",pct===100);
+  });
+  const overall=total?Math.round(done/total*100):0;
+  document.getElementById("fill").style.width=overall+"%";
+  document.getElementById("pct").textContent=overall+"% done";
+  document.getElementById("count").textContent=done+" of "+total+" tasks complete";
+}
+
+// date input
+const dateInput=document.getElementById("movedate");
+const dateMsg=document.getElementById("datemsg");
+const clearBtn=document.getElementById("clearDate");
+function refreshDateUI(){
+  dateInput.value = moveDate;
+  if(moveDate){
+    const d=new Date(moveDate+"T00:00:00");
+    dateMsg.textContent = "Timeline anchored to "+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"})+".";
+    clearBtn.style.display="";
+  } else {
+    dateMsg.textContent = "Add the date and the timeline fills in real dates for each phase.";
+    clearBtn.style.display="none";
+  }
+}
+dateInput.onchange=()=>{
+  moveDate=dateInput.value;
+  if(moveDate)localStorage.setItem(DKEY,moveDate); else localStorage.removeItem(DKEY);
+  refreshDateUI();buildChecklist();buildGantt();updateAll();
+};
+clearBtn.onclick=()=>{
+  moveDate="";localStorage.removeItem(DKEY);
+  refreshDateUI();buildChecklist();buildGantt();updateAll();
+};
+
+document.querySelectorAll(".tabs button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById("view-"+b.dataset.v).classList.add("active");
+  };
+});
+
+document.getElementById("reset").onclick=()=>{
+  if(confirm("Uncheck every task and start fresh? (Your move-in date is kept.)")){
+    state={};localStorage.removeItem(STORE);buildChecklist();updateAll();
+  }
+};
+
+refreshDateUI();
+buildChecklist();
+buildGantt();
+updateAll();
+</script>
+</body>
+</html>
